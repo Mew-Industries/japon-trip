@@ -16,13 +16,12 @@ cd "$REPO"
     echo "no temp change — nothing to push"
     exit 0
   fi
-  PAT="$(grep '^GITHUB_PAT=' "$HOME/.secrets/.env" | cut -d= -f2-)"
   git add index.html
   git -c user.email=mew@martriay.com -c user.name=Mew \
       commit -q -m "weather: refresh per-stop temps ($(date +%F))
 
 Co-Authored-By: Martin <martriay@gmail.com>"
-  git -c credential.helper= push -q \
-      "https://friendly-mew:${PAT}@github.com/Mew-Industries/japon-trip.git" main
+  # clean URL + global credential helper (see reference_github_pat)
+  git push -q origin main
   echo "pushed temp refresh"
 } >>"$LOG" 2>&1
